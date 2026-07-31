@@ -1,0 +1,10 @@
+.task .btns{
+border :2px solid red;
+
+}
+.task.all-task{
+  border :2px solid red;
+}
+task.all-task.one-task{
+  border :2px solid yellow;
+}

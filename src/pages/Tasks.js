@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config";
+import './Tasks.css';
 export default function Tips() {
   const [user, loading, error] = useAuthState(auth);
   let navigate = useNavigate();
@@ -38,6 +39,8 @@ export default function Tips() {
       </div>
     );
   }
+  if (user){
+    if (user.emailVerified){
   return (
     <>
       <Helmet>
@@ -47,7 +50,7 @@ export default function Tips() {
       <main className = "task">
         <section className = "layout">
           {/* Filter tasks */}
-          <section  className ="btns">
+          <section  className ="btns flex">
             <select id="options">
               <option value="">
                 All Tasks
@@ -66,13 +69,13 @@ export default function Tips() {
               Oldest first
             </button>
             <button className = "add-task">
-              Add Task +
+              Add Task + <i className="fa-solid fa-plus"></i>
             </button>
           </section>
           <section className = "tasks-wrapper">
           {/* Tasks */}
           <section className = "flex all-task">
-            <article className="one-task">
+            <article dir="auto" className="one-task">
               <h2>
                 New Tasks
               </h2>
@@ -88,7 +91,7 @@ export default function Tips() {
                 </p>
               </ul>
             </article>
-            <article dir="auto">
+            <article dir="auto" className = "one-task">
               <h2>
                 تاسك جديدة
               </h2>
@@ -111,4 +114,5 @@ export default function Tips() {
       <Footer />
     </>
   );
-}
+}  }
+  }

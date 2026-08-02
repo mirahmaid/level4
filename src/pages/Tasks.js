@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config";
 import './Tasks.css';
+import { Link } from "react-router-dom";
+
 export default function Tips() {
   const [user, loading, error] = useAuthState(auth);
   let navigate = useNavigate();
@@ -76,6 +78,7 @@ export default function Tips() {
           {/* Tasks */}
           <section className = "flex all-task">
             <article dir="auto" className="one-task">
+              <Link to ="/edit-task">
               <h2>
                 New Tasks
               </h2>
@@ -90,22 +93,7 @@ export default function Tips() {
                   a day ago
                 </p>
               </ul>
-            </article>
-            <article dir="auto" className = "one-task">
-              <h2>
-                تاسك جديدة
-              </h2>
-              <ul>
-                <li>
-                  تاسك فرعية 1
-                </li>
-                <li>
-                  تاسك فرعية 2
-                </li>
-                <p>
-                  a day ago
-                </p>
-              </ul>
+              </Link>
             </article>
           </section>
         </section>

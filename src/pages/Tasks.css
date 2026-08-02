@@ -57,6 +57,7 @@
 .task .all-task .one-task:hover {
   border: 3px solid rgb(167, 146, 146);
   border-left: 7px solid rgb(167, 146, 146);
+   cursor: pointer;
   
 }
 

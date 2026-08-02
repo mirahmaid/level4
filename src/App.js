@@ -8,6 +8,8 @@ import Data from "./context/Data";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import Error404 from "./pages/Error404"
+import EditTask from "pages/editTask/EditTask";
+
 const router = createBrowserRouter([
     {
     path: "/Signin",
@@ -38,6 +40,10 @@ const router = createBrowserRouter([
     path: "*",
     element: <Error404 />,
   },
+  {
+    path:"/edit-task",
+    element :<EditTask/>
+  }
 ]);
 
 function App() {

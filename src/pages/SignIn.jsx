@@ -2,162 +2,117 @@ import Footer from "../component/Footer";
 import Header from "../component/Header";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import {
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+} from "firebase/auth";
 import { auth } from "../firebase/Config";
-import { useState ,useContext} from "react";
-import { useNavigate } from "react-router-dom";
-import { MdLockReset} from "react-icons/md"
-import Data from "../context/Data";
+import { useState } from "react";
+import { useNavigate } from "react-router";
 import "./SignIn.css";
-import { sendPasswordResetEmail } from "firebase/auth";
-
+import Model from "shared/Model";
 export default function SignIn() {
-  const navigate = useNavigate();
-
+  let navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorr, setErrorr] = useState(false);
-  const [MessageError, setMessageError] = useState("");
-  const { theme } = useContext(Data);
-    const [resetEmail, setResetEmail] = useState(false);
-    const [resetPassword, setResetPassword] = useState("");
-  
-  const resetPss = (eo) => {
+  const [MessageErrorr, setMessageErrorr] = useState("");
+  // reset password
+  const [resetEmail, setResetEmail] = useState(false);
+  const [showModel, setShowModel] = useState(false);
+  const [resetPassword, setResetPassword] = useState("");
+  const signInBTN = (eo) => {
     eo.preventDefault();
-  sendPasswordResetEmail(auth, resetPassword)
-    .then(() => {
-      setResetEmail(true);
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-};
-    const [showReset, setShowReset] = useState(false);
-  const signInBtn = (eo) => {
-      eo.preventDefault();
-
-              console.log(email);
-              console.log(password);
-
-            signInWithEmailAndPassword(auth, email, password)
-  .then(() => {
-    setErrorr(false)
-    console.log("sign in")
-    navigate("/");
-  })
-  
-                .catch((error) => {
-                  const errorCode = error.code;
-
-                  setErrorr(true);
-
-                  switch (errorCode) {
-                    case "auth/invalid-email":
-                      setMessageError("wrong email");
-                      break;
-
-                    case "auth/invalid-credential":
-                      setMessageError("wrong password");
-                      break;
-
-                    case "auth/too-many-requests":
-                      setMessageError("try later");
-                      break;
-
-                    case "auth/missing-password":
-                      setMessageError("enter password");
-                      break;
-
-                    default:
-                      setMessageError("enter password");
-                  }
-                });
-  }
-  
+    signInWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        const user = userCredential.user;
+        console.log(user);
+        console.log("sign in");
+        setErrorr(false);
+        navigate("/");
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        setErrorr(true);
+        switch (errorCode) {
+          case "auth/invalid-email":
+            setMessageErrorr("wrong email");
+            break;
+          case "auth/invalid-credential":
+            setMessageErrorr("wrong password");
+            break;
+          case "auth/too-many-requests":
+            setMessageErrorr("try later");
+            break;
+          case "auth/missing-password":
+            setMessageErrorr("enter password");
+            break;
+          default:
+            setMessageErrorr("error");
+        }
+      });
+  };
+  const closeModel = () => {
+  setShowModel(false);
+}
+  const resetPassBTN = (eo) => {
+    eo.preventDefault();
+    sendPasswordResetEmail(auth, resetPassword)
+      .then(() => {
+        setResetEmail(true);
+      })
+      .catch((error)=>{
+        console.log(error);
+      });
+  };
   return (
     <div>
       <Helmet>
         <title>Sign in page</title>
       </Helmet>
-
       <Header />
-
       <main>
         <form>
-        
           <input
-            onChange={(eo) => {
+            onChange={(eo)=>{
               setEmail(eo.target.value);
             }}
             required
             placeholder="email"
             type="email"
           />
-
           <input
-            onChange={(eo) => {
+            onChange={(eo)=>{
               setPassword(eo.target.value);
             }}
             required
             placeholder="password"
             type="password"
           />
-
-          <button
-            onClick={(eo) => {
-            signInBtn(eo)
-            }}
-          >
+          <button onClick={signInBTN}>
             Sign in
           </button>
-<div
-  onClick={() => {
-    setShowReset(!showReset);
-    setResetEmail(false);
-  }}
->
-  <MdLockReset
-  size={35}
-  color={theme === "dark" ? "gold" : "black"}
-/>
-</div>
           <p className="account">
-            <Link to="/Signup">Sign up</Link>
+            <Link to="/Signup">
+              Sign Up
+            </Link>
           </p>
-  </form>
-
-<br></br>
-
-{errorr && <p>{MessageError}</p>}
-
-{showReset && (
-  <div className="reset-password">
-
-    <hr />
-
-    <input onChange={(eo) => {
-      setResetPassword(eo.target.value);
-    }
-    }
-      type="email"
-      placeholder="Enter your email"
-    />
-
-    <button  onClick={(eo) => {
-    resetPss(eo);
-    }
-    } >
-      Reset Password
-    </button>
-    {resetEmail && <p className="reset-email">
-  Please check your email to reset your password.
-</p>
-}
-  </div>
-)}
-
+          {errorr && <p>{MessageErrorr}</p>}
+          <p
+            className="reset-pass"
+            onClick={()=>{
+              setShowModel(true);
+              setResetEmail(false);
+            }}
+          >
+            reset password
+          </p>
+        </form>
+        {
+          showModel &&
+      <Model closeModel={closeModel}/>
+        }
       </main>
-
       <Footer />
     </div>
   );

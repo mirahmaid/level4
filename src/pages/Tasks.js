@@ -6,9 +6,14 @@ import { useNavigate } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config";
 import './Tasks.css';
+import { useState } from "react";
+
+import Model from "shared/Model";
+
 import { Link } from "react-router-dom";
 
 export default function Tips() {
+    const [showModel, setShowModel] = useState(false);
   const [user, loading, error] = useAuthState(auth);
   let navigate = useNavigate();
   useEffect(() => {
@@ -41,6 +46,9 @@ export default function Tips() {
       </div>
     );
   }
+    const closeModel = () => {
+  setShowModel(false);
+}
   if (user){
     if (user.emailVerified){
   return (
@@ -70,9 +78,12 @@ export default function Tips() {
             <button>
               Oldest first
             </button>
-            <button className = "add-task">
-              Add Task + <i className="fa-solid fa-plus"></i>
-            </button>
+             <button className="add-task"
+      onClick={() => {
+        setShowModel(true)
+      }
+      }>Add Task <i className="fa-solid fa-plus"></i></button>
+      {showModel && <Model closeModel={closeModel}/>}
           </section>
           <section className = "tasks-wrapper">
           {/* Tasks */}

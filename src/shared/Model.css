@@ -13,14 +13,20 @@
 }
 .model{
   display: flex;
+  flex-direction:column ;
+    justify-content: flex-start;
   align-items: center;
-  justify-content: center;
   width: 350px;
   height: 300px;
   position: fixed;
   /* display: none; */
   scale: 1;
   animation :mymove 0.5;
+  overflow-y:scroll;
+  scroll-padding-top: 50px;
+  padding-top: 50px;
+  padding-bottom: 20px;
+  box-sizing: border-box;
 }
 @keyframes mymove {
 0% {scale :0;}

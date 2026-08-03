@@ -1,20 +1,15 @@
 import Footer from "../component/Footer";
 import Header from "../component/Header";
 import { Helmet } from "react-helmet-async";
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config";
-import './Tasks.css';
-import { useState } from "react";
-
 import Model from "shared/Model";
-
-import { Link } from "react-router-dom";
-
+import "./Tasks.css";
 export default function Tips() {
-    const [showModel, setShowModel] = useState(false);
   const [user, loading, error] = useAuthState(auth);
+  const [showModel, setShowModel] = useState(false);
   let navigate = useNavigate();
   useEffect(() => {
     if (!user && !loading) {
@@ -24,15 +19,18 @@ export default function Tips() {
       navigate("/");
     }
   }, [user, loading, navigate]);
+  const closeModel = () => {
+    setShowModel(false);
+  };
   if (loading) {
     return (
       <div>
         <Header />
         <main>
-          <p>Initialising User...</p>
+          <p>Loading..............</p>
         </main>
         <Footer />
-      </div>
+    </div>
     );
   }
   if (error) {
@@ -46,72 +44,106 @@ export default function Tips() {
       </div>
     );
   }
-    const closeModel = () => {
-  setShowModel(false);
-}
-  if (user){
-    if (user.emailVerified){
-  return (
-    <>
-      <Helmet>
-        <title>Web Dev Roadmap - Tips</title>
-      </Helmet>
-      <Header />
-      <main className = "task">
-        <section className = "layout">
-          {/* Filter tasks */}
-          <section  className ="btns flex">
-            <select id="options">
-              <option value="">
-                All Tasks
-              </option>
-              <option value="">
-                Completed
-              </option>
-              <option value="">
-                Not Completed
-              </option>
-            </select>
-            <button>
-              Newest first
-            </button>
-            <button>
-              Oldest first
-            </button>
-             <button className="add-task"
-      onClick={() => {
-        setShowModel(true)
-      }
-      }>Add Task <i className="fa-solid fa-plus"></i></button>
-      {showModel && <Model closeModel={closeModel}/>}
+  if (user && user.emailVerified) {
+    return (
+      <>
+        <Helmet>
+          <title>Web Dev Roadmap - Tips</title>
+        </Helmet>
+        <Header />
+        <main className="task">
+          <section className="layout">
+            {/* Filter tasks */}
+            <section className="btns flex">
+              <select id="options">
+                <option value="">
+                  All Tasks
+                </option>
+                <option value="">
+                  Completed
+                </option>
+                <option value="">
+                  Not Completed
+                </option>
+              </select>
+              <button>
+                Newest first
+              </button>
+              <button>
+                Oldest first
+              </button>
+              <button
+                className="add-task"
+                onClick={() => {
+                  setShowModel(true);
+                }}
+              >
+                Add Task <i className="fa-solid fa-plus"></i>
+              </button>
+              {
+                showModel && (
+                  <Model closeModel={closeModel}>
+                    <div className="task-model">
+                      <input
+                        required
+                        placeholder="task"
+                        type="text"
+                      />
+                      <div className="sub-task">
+                        <input
+                          required
+                          placeholder="sub task"
+                          type="text"
+                        />
+                        <button
+                          onClick={(eo)=>{
+                            eo.preventDefault();
+                          }}
+                        > add
+                        </button>
+                      </div>
+                      <button
+                        onClick={(eo)=>{
+                          eo.preventDefault();
+                        }}
+                      >
+                        Submit
+                      </button>
+                    </div>
+                  </Model>
+                )
+              }
+            </section>
+            <section className="tasks-wrapper">
+              {/* Tasks */}
+              <section className="flex all-task">
+                <article
+                  dir="auto"
+                  className="one-task"
+                >
+                  <Link to="/edit-task">
+                    <h2>
+                      New Tasks
+                    </h2>
+                    <ul>
+                      <li>
+                        Sub task1
+                      </li>
+                      <li>
+                        Sub task2
+                      </li>
+                      <p className="time">
+                        a day ago
+                      </p>
+                    </ul>
+                  </Link>
+                </article>
+              </section>
+            </section>
           </section>
-          <section className = "tasks-wrapper">
-          {/* Tasks */}
-          <section className = "flex all-task">
-            <article dir="auto" className="one-task">
-              <Link to ="/edit-task">
-              <h2>
-                New Tasks
-              </h2>
-              <ul>
-                <li>
-                  Sub task1
-                </li>
-                <li>
-                  Sub task2
-                </li>
-                <p className = "time ">
-                  a day ago
-                </p>
-              </ul>
-              </Link>
-            </article>
-          </section>
-        </section>
-        </section>
-      </main>
-      <Footer />
-    </>
-  );
-}  }
+        </main>
+        <Footer />
+      </>
+    );
   }
+}

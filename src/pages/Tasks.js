@@ -5,8 +5,11 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config";
+import { db } from "../firebase/Config";
+
 import Model from "shared/Model";
 import "./Tasks.css";
+import { doc, setDoc } from "firebase/firestore";
 export default function Tips() {
     const [array, setArray] = useState([]);
     const [subTask, setSubTask] = useState("");
@@ -119,14 +122,19 @@ const addBTN = () => {
                         <li key={item}>{item}</li>
                       )
                       )}
-                      <ul>
-                      <li>html</li>  
-                      <li>css</li>
-                      <li>js</li>
-                      </ul>
+              
                       <button
-                        onClick={(eo)=>{
+                        onClick={async(eo)=>{
                           eo.preventDefault();
+
+                        await setDoc(doc(db, "Malak", "test123"), {
+                        userName: "Mira",
+                        age: 21,
+                        married: false,
+                        websites: ["react.dev", "react.com"]
+                        });
+                        console.log("object")
+
                         }}
                       >
                         Submit

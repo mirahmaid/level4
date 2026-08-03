@@ -1,26 +1,4 @@
-.parent-model{
-  /* border: 5px solid red; */
-  position: fixed;
-  top:0;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  z-index: 1000;
-  background-color: rgb(0,0,0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.model{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 350px;
-  height: 300px;
-  position: fixed;
-  /* display: none; */
-  scale: 1;
-}
+
 .show-reset-password{
   /* display: flex; */
   scale: 1;

@@ -8,7 +8,15 @@ import { auth } from "../firebase/Config";
 import Model from "shared/Model";
 import "./Tasks.css";
 export default function Tips() {
-  const [user, loading, error] = useAuthState(auth);
+    const [array, setArray] = useState([]);
+    const [subTask, setSubTask] = useState("");
+const addBTN = () => {
+  array.push(subTask);
+  console.log(array)
+  setSubTask("")
+}
+
+    const [user, loading, error] = useAuthState(auth);
   const [showModel, setShowModel] = useState(false);
   let navigate = useNavigate();
   useEffect(() => {
@@ -90,18 +98,32 @@ export default function Tips() {
                         type="text"
                       />
                       <div className="sub-task">
-                        <input
+                        <input onChange={(eo) => {
+                          setSubTask(eo.target.value)
+                        }
+                        }
                           required
                           placeholder="sub task"
                           type="text"
+                          value={subTask}
                         />
                         <button
                           onClick={(eo)=>{
                             eo.preventDefault();
+                            addBTN()
                           }}
                         > add
                         </button>
                       </div>
+                      {array.map((item) => (
+                        <li key={item}>{item}</li>
+                      )
+                      )}
+                      <ul>
+                      <li>html</li>  
+                      <li>css</li>
+                      <li>js</li>
+                      </ul>
                       <button
                         onClick={(eo)=>{
                           eo.preventDefault();

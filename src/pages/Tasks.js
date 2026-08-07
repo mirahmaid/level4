@@ -6,13 +6,14 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config";
 import { db } from "../firebase/Config";
-
+import ReactLoading from 'react-loading';
 import Model from "shared/Model";
 import "./Tasks.css";
 import { doc, setDoc } from "firebase/firestore";
 export default function Tips() {
     const [array, setArray] = useState([]);
     const [title, setTitle] = useState("");
+    const [showLoading, setShowLoading] = useState(false);
     const [subTask, setSubTask] = useState("");
     const addBTN = () => {
   array.push(subTask);
@@ -132,19 +133,23 @@ export default function Tips() {
                       <button
                         onClick={async(eo)=>{
                           eo.preventDefault();
-                         const idTask=new Date().getTime();
+                        setShowLoading(true);
+                          const idTask=new Date().getTime();
                         await setDoc(doc(db, user.uid, `${idTask}`), {    
                         id : idTask,
                         titleTask:title,
                         details:array,
                           });
+                          setShowLoading(false);
                           setArray([])
                           setTitle([])
+                          setShowModel(false);
                         console.log("done")
 
                         }}
                       >
-                        Submit
+                      
+                {showLoading?<ReactLoading type={"spin"} color={"white"} height={20} width={20} /> :"Submit"}     
                       </button>
                     </div>
                   </Model>

@@ -93,3 +93,8 @@ color:black;
 list-style-type: disc;
 list-style-position: inside;
 }
+.task-model button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

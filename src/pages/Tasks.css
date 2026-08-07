@@ -98,3 +98,17 @@ list-style-position: inside;
   justify-content: center;
   align-items: center;
 }
+.task.success-message{
+  background-color: white;
+  color: black;
+  font-size: 16px;
+  padding:6px 10px;
+  border-radius:6px;
+  position: fixed;
+  top :120px;
+  transition: 1s;
+}
+.task.fa-solid{
+  color:#19a8e3;
+  padding-left: 5px;
+}

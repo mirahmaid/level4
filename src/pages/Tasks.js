@@ -12,6 +12,7 @@ import "./Tasks.css";
 import { doc, setDoc } from "firebase/firestore";
 export default function Tips() {
     const [array, setArray] = useState([]);
+        const [showMessage, setShowMessage] = useState(false);
     const [title, setTitle] = useState("");
     const [showLoading, setShowLoading] = useState(false);
     const [subTask, setSubTask] = useState("");
@@ -144,6 +145,11 @@ export default function Tips() {
                           setArray([])
                           setTitle([])
                           setShowModel(false);
+                          setShowMessage(true);
+                          setTimeout(() => {
+                            setShowMessage(false);
+                          }, 5000)
+                          
                         console.log("done")
 
                         }}
@@ -155,6 +161,8 @@ export default function Tips() {
                   </Model>
                 )
               }
+              <p className ="success-message"
+              style={{right:showMessage?"10vw":"100vw"}} >task added successfully <i className="fa-solid fa-check"></i></p>
             </section>
             <section className="tasks-wrapper">
               {/* Tasks */}

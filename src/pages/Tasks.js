@@ -104,6 +104,7 @@ export default function Tips() {
                           setTitle(eo.target.value)
                         }
                         }
+                        value={title}
                       />
                       <div className="sub-task">
                         <input onChange={(eo) => {
@@ -132,11 +133,13 @@ export default function Tips() {
                         onClick={async(eo)=>{
                           eo.preventDefault();
                          const idTask=new Date().getTime();
-                        await setDoc(doc(db, "Malak", `${idTask}`), {    
+                        await setDoc(doc(db, user.uid, `${idTask}`), {    
                         id : idTask,
                         titleTask:title,
                         details:array,
                           });
+                          setArray([])
+                          setTitle([])
                         console.log("done")
 
                         }}

@@ -12,8 +12,9 @@ import "./Tasks.css";
 import { doc, setDoc } from "firebase/firestore";
 export default function Tips() {
     const [array, setArray] = useState([]);
+    const [title, setTitle] = useState("");
     const [subTask, setSubTask] = useState("");
-const addBTN = () => {
+    const addBTN = () => {
   array.push(subTask);
   console.log(array)
   setSubTask("")
@@ -99,6 +100,10 @@ const addBTN = () => {
                         required
                         placeholder="task"
                         type="text"
+                        onChange={(eo) => {
+                          setTitle(eo.target.value)
+                        }
+                        }
                       />
                       <div className="sub-task">
                         <input onChange={(eo) => {
@@ -126,14 +131,13 @@ const addBTN = () => {
                       <button
                         onClick={async(eo)=>{
                           eo.preventDefault();
-
-                        await setDoc(doc(db, "Malak", "test123"), {
-                        userName: "Mira",
-                        age: 21,
-                        married: false,
-                        websites: ["react.dev", "react.com"]
-                        });
-                        console.log("object")
+                         const idTask=new Date().getTime();
+                        await setDoc(doc(db, "Malak", `${idTask}`), {    
+                        id : idTask,
+                        titleTask:title,
+                        details:array,
+                          });
+                        console.log("done")
 
                         }}
                       >

@@ -73,8 +73,12 @@
 }
 .task .all-task .one-task .time {
   font-size: 12px;
-  text-align: right;
-  margin-right: 10px;
+//  text-align: right;
+//  margin-right: 10px;
+  position: absolute;
+  right :5px;
+  bottom:15px;
+
 }
 /* model */
 .task-model{

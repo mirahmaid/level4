@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useCollection } from "react-firebase-hooks/firestore";
 import { collection } from "firebase/firestore";
 import { db } from "../../firebase/Config";
+import Moment from "react-moment";
 export default function AllTaskSection({ user }) {
   const [value, loading, error] = useCollection(collection(db, user.uid));
   if (loading) {
@@ -30,11 +31,19 @@ export default function AllTaskSection({ user }) {
           return (
             <article key={item.id} dir="auto" className="one-task">
               <Link to="/edit-task">
-                <h2>New Tasks</h2>
+              <h2>{item.data().titleTask}</h2>  
                 <ul>
-                  <li>Sub task1</li>
-                  <li>Sub task2</li>
-                  <p className="time">a day ago</p>
+                  {item.data().details.map((item, index) => {
+                    if(index < 2){
+                    return(
+                      <li>{item}</li>
+                    )} else {
+                     return false;
+                    }}
+                  )}
+                  <p className="time">
+                    <Moment fromNow date={item.data().id} />
+                  </p>
                 </ul>
               </Link>
             </article>

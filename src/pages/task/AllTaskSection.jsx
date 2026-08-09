@@ -30,7 +30,7 @@ export default function AllTaskSection({ user }) {
         {value.docs.map((item) => {
           return (
             <article key={item.id} dir="auto" className="one-task">
-              <Link to="/edit-task">
+              <Link to={`/edit-task/${item.data().id}`}>
               <h2>{item.data().titleTask}</h2>  
                 <ul>
                   {item.data().details.map((item, index) => {
@@ -52,4 +52,4 @@ export default function AllTaskSection({ user }) {
       </section>
     );
   }
-}
+}v

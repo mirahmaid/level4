@@ -2,7 +2,36 @@ import "./EditTask.css";
 import Header from "../../component/Header";
 import Footer from "../../component/Footer";
 import { Helmet } from "react-helmet-async";
+import { auth } from "../../firebase/Config";
+import { useAuthState } from "react-firebase-hooks/auth";
+import TitleSection from "./TitleSection";
+import SubTaskSection from "./SubTaskSection";
+import ButtonsSection from "./ButtonsSection";
 const EditTask = () => {
+  const [user, loading, error] = useAuthState(auth);
+    if (loading) {
+      return (
+        <div>
+          <Header />
+          <main>
+            <p>Loading..............</p>
+          </main>
+          <Footer />
+        </div>
+      );
+    }
+    if (error) {
+      return (
+        <div>
+          <Header />
+          <main>
+            <p>Error: {error.message}</p>
+          </main>
+          <Footer />
+        </div>
+      );
+    }
+    if(user){
   return (
     <div>
       <Helmet>
@@ -11,53 +40,16 @@ const EditTask = () => {
       <Header />
       <div className="edit-task">
        {/* title  */}
-       <section className="title center">
-          <h1>
-            <input
-              value={"React.js"}
-              className="title-input center"
-              type="text"
-            />
-            <i className="fas fa-edit"></i>
-          </h1>
-        </section>
+      <TitleSection user={user}/>
        {/* sub task */}
-       <section className="sub-task mtt">
-          <div className="parent-time">
-            <p className="time">Created: 10 days ago</p>
-            <div>
-              <input id="checkbox" type="checkbox" />
-              <label htmlFor="checkbox">Completed </label>
-            </div>
-          </div>
-
-          <ul>
-            <li className="card-task flex">
-              <p> Sub task 1 </p>
-              <i className="fas fa-trash"></i>
-            </li>
-
-            <li className="card-task flex">
-              <p> Sub task 2 </p>
-              <i className="fas fa-trash"></i>
-            </li>
-          </ul>
-        </section>
-
+      <SubTaskSection user={user}/>
        {/* buttons */}
-       <section className="center mtt">
-          <button className="add-more-btn">
-            Add more <i className="fas fa-plus"></i>
-          </button>
-
-          <div>
-            <button className="delete">Delete task</button>
-          </div>
-        </section>
+      <ButtonsSection user={user}/>
       </div>
       <Footer />
     </div>
   );
+  }
 }
 
 export default EditTask;

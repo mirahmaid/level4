@@ -41,7 +41,7 @@ const router = createBrowserRouter([
     element: <Error404 />,
   },
   {
-    path:"/edit-task",
+    path:"/edit-task/:id",
     element :<EditTask/>
   }
 ]);

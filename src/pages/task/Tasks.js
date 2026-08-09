@@ -11,10 +11,11 @@ import "./Tasks.css";
 import { doc, setDoc } from "firebase/firestore";
 
 export default function Tasks(){
-const [array,setArray]=useState([]);
+const [array, setArray] = useState<string[]>([]);
 const [showMessage,setShowMessage]=useState(false);
 const [title,setTitle]=useState("");
 const [showLoading,setShowLoading]=useState(false);
+
 const [subTask,setSubTask]=useState("");
 const [showModel,setShowModel]=useState(false);
 
@@ -30,23 +31,37 @@ if(user&&!user.emailVerified){
 navigate("/");
 }
 },[user,loading,navigate]);
-
+  const closeModel = () => {
+    setShowModel(false);
+    setTitle("");
+    setArray([]);
+  };
+  const titleInput = (eo) => {
+    setTitle(eo.target.value);
+  };
+  const datailsInput = (eo) => {
+    setSubTask(eo.target.value);
+  };
 const addBTN=(eo)=>{
 eo.preventDefault();
+if (!array.includes(subTask)){
 setArray([...array,subTask]);
+}
 setSubTask("");
 };
 
 const submitBTN=async(eo)=>{
 eo.preventDefault();
 setShowLoading(true);
-
+  if (!user) return;
+  setShowLoading(true);
 const idTask=new Date().getTime();
 
 await setDoc(doc(db,user.uid,`${idTask}`),{
 id:idTask,
 titleTask:title,
 details:array,
+completed :false,
 });
 
 setShowLoading(false);

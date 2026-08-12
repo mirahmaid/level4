@@ -39,7 +39,7 @@ export default function SubTaskSection({ user, id }) {
           </p>
 
           <div>
-            <input id="checkbox" type="checkbox" />
+            <input checked={data.completed} id="checkbox" type="checkbox" />
             <label htmlFor="checkbox">Completed</label>
           </div>
         </div>

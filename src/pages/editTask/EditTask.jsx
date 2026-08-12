@@ -8,7 +8,7 @@ import TitleSection from "./TitleSection";
 import SubTaskSection from "./SubTaskSection";
 import ButtonsSection from "./ButtonsSection";
 import { useParams } from "react-router";
-import { doc, updateDoc } from "firebase/firestore";
+import { arrayRemove, doc, updateDoc } from "firebase/firestore";
 
 const EditTask = () => {
   const [user, loading, error] = useAuthState(auth);
@@ -36,9 +36,10 @@ completed: false
     }
     }
 
-    const trashIcon = (eo) => {
-      
-    }
+    const trashIcon = async (item) => {
+      await updateDoc(doc(db, user.uid, stringId), {
+details: arrayRemove(item),
+});
     const addMoreBTN = (eo) => {
       
     }
@@ -114,7 +115,7 @@ completed: false
         <SubTaskSection
           user={user}
           id={stringId}
-           completedCheckbox={completedCheckbox}
+           completedCheckbox={completedCheckbox}  trashIcon={trashIcon}
         />
 
         {/* buttons */}

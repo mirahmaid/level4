@@ -161,3 +161,61 @@
 .light .edit-task .delete:hover {
   background-color: rgba(220, 38, 38, 0.2);
 }
+/* Add New Task Section */
+.edit-task .add-new-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  background-color: rgb(65, 71, 84);
+  border-radius: 6px;
+}
+.light .edit-task .add-new-task {
+  background-color: #ffffff;
+}
+.edit-task .add-task {
+  flex: 1;
+  padding: 10px 14px;
+  background-color: rgb(45, 50, 60);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+.light .edit-task .add-task {
+  background-color: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  color: #000000;
+}
+.edit-task .add-new-task button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.edit-task .add-new-task .add {
+  background-color: #19a8e3;
+  color: white;
+}
+.edit-task .add-new-task .add:hover {
+  background-color: #197399;
+}
+.edit-task .add-new-task .cancel {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.edit-task .add-new-task .cancel:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.light .edit-task .add-new-task .cancel {
+  color: #64748b;
+  border-color: #cbd5e1;
+}
+.light .edit-task .add-new-task .cancel:hover {
+  background-color: #f1f5f9;
+}

@@ -8,12 +8,15 @@ import TitleSection from "./TitleSection";
 import SubTaskSection from "./SubTaskSection";
 import ButtonsSection from "./ButtonsSection";
 import { useParams } from "react-router";
-import { arrayRemove, doc, updateDoc } from "firebase/firestore";
+import { arrayRemove, deleteDoc, doc, updateDoc } from "firebase/firestore";
+import { useNavigate } from "react-router";
+import { useState } from "react";
 
 const EditTask = () => {
+let navigate = useNavigate();
   const [user, loading, error] = useAuthState(auth);
-
-  const { stringId } = useParams();
+ const [showData, setShowData] = useState(false);
+  let { stringId } = useParams();
 
   const titleInput = async (eo) => {
     if (!user || !stringId) return;
@@ -44,9 +47,11 @@ details: arrayRemove(item),
       
     }
     
-    const deleteBTN = (eo) => {
-      
-    }
+    const deleteBTN = async() => {
+        setShowData(true);
+        await deleteDoc(doc(db, user.uid, stringId));
+        navigate("/Tasks");
+    };
   if (loading) {
     return (
       <div>
@@ -102,7 +107,11 @@ details: arrayRemove(item),
       </Helmet>
 
       <Header />
-
+        {showData ? (
+          <main>
+            <p>waiting delete...</p>
+          </main>
+        ) : (
       <div className="edit-task">
         {/* title */}
         <TitleSection
@@ -124,10 +133,11 @@ details: arrayRemove(item),
           id={stringId}
         />
       </div>
-
+        )}
       <Footer />
     </div>
   );
+}
 };
 
 export default EditTask;

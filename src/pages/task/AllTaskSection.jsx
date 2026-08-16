@@ -27,6 +27,8 @@ export default function AllTaskSection({ user }) {
     console.log(value.docs.length);
     return (
       <section className="flex all-task">
+         {value.docs.length === 0 && 
+        <h1>Congratulation! you have completed your tasks</h1>}
         {value.docs.map((item) => {
           return (
             <article key={item.id} dir="auto" className="one-task">

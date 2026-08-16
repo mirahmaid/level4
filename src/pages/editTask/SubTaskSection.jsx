@@ -79,7 +79,9 @@ export default function SubTaskSection({
         </ul>
 
         {showAddTask && (
-          <div className="add-new-task">
+          <form style={{ flexDirection: "row" }}
+          className="add-new-task">
+          
             <input
               onChange={(eo) => {
                 setSubTask(eo.target.value);
@@ -91,7 +93,9 @@ export default function SubTaskSection({
 
             <button
               className="cancel"
-              onClick={() => {
+            //  type ="button"
+              onClick={(eo) => {
+                eo.preventDefault()
                 setShowAddTask(false);
               }}
             >
@@ -100,7 +104,8 @@ export default function SubTaskSection({
 
             <button
               className="add"
-              onClick={async () => {
+              onClick={async (eo) => {
+                eo.preventDefault()
                 await updateDoc(doc(db, user.uid, id), {
                   details: arrayUnion(subTask),
                 });
@@ -108,7 +113,7 @@ export default function SubTaskSection({
             >
               Add
             </button>
-          </div>
+          </form>
         )}
 
         <div>

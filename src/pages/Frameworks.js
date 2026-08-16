@@ -6,10 +6,11 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import {auth}from "../firebase/Config"
 import { useNavigate } from "react-router-dom";
 import { useEffect } from 'react';
+import { useRef } from "react";
 
 export default function Frameworks() {
     const [user, loading, error] = useAuthState(auth);
-  
+  const inputElement = useRef(null);
   let navigate = useNavigate();
   useEffect(() => {
     if (!user && !loading){
@@ -52,7 +53,12 @@ export default function Frameworks() {
       </Helmet>
 
       <Header />
-<Content data ="Framework"/>
+      <input ref={inputElement}
+      type ="text" name ="hello" id="hi"/>
+      <button className = "delete" onClick={() => {
+        console.log(inputElement);
+      }
+      }>click</button>
       <Footer />
     </>
   );

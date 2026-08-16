@@ -34,7 +34,8 @@ const inputElement = useRef(null);
       <section className="title center">
         <h1>
           <input ref={inputElement}
-            defaultValue={data.titleTask}
+          style={{textDecoration:value.data().completed? "line-through wavy red": null}}
+        defaultValue={data.titleTask}
             className="title-input center"
             type="text"
             onChange={(eo) => {

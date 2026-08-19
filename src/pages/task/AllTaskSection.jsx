@@ -3,7 +3,7 @@ import { useCollection } from "react-firebase-hooks/firestore";
 import { collection } from "firebase/firestore";
 import { db } from "../../firebase/Config";
 import Moment from "react-moment";
-import { orderBy, query, limit } from "firebase/firestore";
+import { orderBy, query, limit ,where} from "firebase/firestore";
 import { useState } from "react";
 
 export default function AllTaskSection({ user }) {
@@ -13,7 +13,8 @@ export default function AllTaskSection({ user }) {
   const [value, loading, error] = useCollection(
     data
   );
-    const [fullOpacity, setFullOpacity] = useState(false);
+    const [selectValue, setSelectValue] = useState("a");
+  const [fullOpacity, setFullOpacity] = useState(false);
   if (loading) {
     return (
       <div>
@@ -37,7 +38,21 @@ export default function AllTaskSection({ user }) {
     return (
       <div>
         <section className="btns flex">
-          <select id="options">
+          <select value={selectValue} onChange={(eo) => {
+            console.log(eo.target.value)
+            if (eo.target.value === "a"){
+              setSelectValue("a");
+              setData(query(collection(db, user.uid), orderBy("id")))
+            } else if (eo.target.value === "b"){
+              setSelectValue("b");
+              setData(query(collection(db, user.uid), where("completed", "==", true)))
+            }else if (eo.target.value === "c"){
+              setSelectValue("c");
+              setData(query(collection(db, user.uid), where("completed", "==", false)))
+            }
+          }
+          }
+          id="options">
             <option value="">All Tasks</option>
             <option value="">Completed</option>
             <option value="">Not Completed</option>

@@ -3,8 +3,11 @@ import { useCollection } from "react-firebase-hooks/firestore";
 import { collection } from "firebase/firestore";
 import { db } from "../../firebase/Config";
 import Moment from "react-moment";
+import { orderBy , query } from "firebase/firestore";
+
 export default function AllTaskSection({ user }) {
-  const [value, loading, error] = useCollection(collection(db, user.uid));
+  const [value, loading, error] = useCollection(
+    query(collection(db, user.uid), orderBy("id" ,"desc")));
   if (loading) {
     return (
       <div>
@@ -31,8 +34,8 @@ export default function AllTaskSection({ user }) {
         <h1>Congratulation! you have completed your tasks</h1>}
         {value.docs.map((item) => {
           return (
-            <article key={item.id} dir="auto" className="one-task">
-              <Link to={`/edit-task/${item.data().id}`}>
+        <Link to={`/edit-task/${item.data().id}`}>
+        <article key={item.id} dir="auto" className="one-task">
               <h2>{item.data().titleTask}</h2>  
                 <ul>
                   {item.data().details.map((item, index) => {
@@ -47,8 +50,8 @@ export default function AllTaskSection({ user }) {
                     <Moment fromNow date={item.data().id} />
                   </p>
                 </ul>
-              </Link>
             </article>
+            </Link>
           );
         })}
       </section>

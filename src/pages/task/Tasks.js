@@ -103,14 +103,6 @@ export default function Tasks() {
           <main className="task">
             <section className="layout">
               {/* filtered data */}
-              <section className="btns flex">
-                <select id="options">
-                  <option value="">All Tasks</option>
-                  <option value="">Completed</option>
-                  <option value="">Not Completed</option>
-                </select>
-                <button>Newest first</button>
-                <button>Oldest first</button>
                 <button
                   className="add-task"
                   onClick={() => {
@@ -134,7 +126,7 @@ export default function Tasks() {
                 )}
                 <p className="success-message"
                 style={{right: showLMessage? "10vw" : "100vw"}}>Task added successfully <i className="fa-solid fa-check"></i></p>
-              </section>
+              
 
               <section className="tasks-wrapper">
                 {/* all tasks */}

@@ -70,6 +70,14 @@ export default function Header() {
               </NavLink>
             </li>
           )}
+           <li className="main-list lang">
+            <p>Language</p>
+            <ul className="drop-menu">
+              <li>English{true && <i className="fa-solid fa-check"></i>}</li>
+              <li dir="rtl">العربية {false && <i className="fa-solid fa-check"></i>}</li>
+              <li>Frensh {false && <i className="fa-solid fa-check"></i>}</li>
+            </ul>
+           </li>
 
           {user && (
             <li

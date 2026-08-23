@@ -60,3 +60,31 @@ h1 {
   background-color: rgb(21, 2, 79);
   color: white;
 }
+ul.drop-menu{
+  display: none;
+  border: 2px solid;
+  position: absolute;
+  top:60px;
+  width: 120px;
+  background-color: black;
+  border-radius: 3px;
+}
+li.lang:hover ul.drop-menu{
+  display: block;
+}
+ul.drop-menu li{
+  padding: 6px;
+  text-align: start;
+  border-bottom: 1px solid;
+  font-size: 15px;
+transition: 0.3;
+display: flex;
+align-items: center;
+justify-content: space-between;
+
+}
+ul.drop-menu li:hover{
+  font-size: 16px;
+  cursor: pointer;
+  background-color: rgb(39, 38, 38);
+}

@@ -49,7 +49,7 @@ export default function SubTaskSection({
 
           <div>
             <input
-              onChange={async (eo) => {
+              onChange={(eo) => {
                 completedCheckbox(eo);
               }}
               checked={data.completed}
@@ -62,9 +62,9 @@ export default function SubTaskSection({
         </div>
 
         <ul>
-          {data.details.map((item) => {
+          {data.details.map((item, index) => {
             return (
-              <li className="card-task flex" key={item}>
+              <li key={index} className="card-task flex">
                 <p>{item}</p>
 
                 <i
@@ -79,9 +79,22 @@ export default function SubTaskSection({
         </ul>
 
         {showAddTask && (
-          <form style={{ flexDirection: "row" }}
-          className="add-new-task">
-          
+          <form
+            style={{ flexDirection: "row" }}
+            className="add-new-task"
+            onSubmit={async (eo) => {
+              eo.preventDefault();
+
+              if (subTask.trim() === "") return;
+
+              await updateDoc(doc(db, user.uid, id), {
+                details: arrayUnion(subTask),
+              });
+
+              setSubTask("");
+              setShowAddTask(false);
+            }}
+          >
             <input
               onChange={(eo) => {
                 setSubTask(eo.target.value);
@@ -92,32 +105,25 @@ export default function SubTaskSection({
             />
 
             <button
+              type="button"
               className="cancel"
-            //  type ="button"
-              onClick={(eo) => {
-                eo.preventDefault()
+              onClick={() => {
                 setShowAddTask(false);
+                setSubTask("");
               }}
             >
               Cancel
             </button>
 
-            <button
-              className="add"
-              onClick={async (eo) => {
-                eo.preventDefault()
-                await updateDoc(doc(db, user.uid, id), {
-                  details: arrayUnion(subTask),
-                });
-              }}
-            >
+            <button type="submit" className="add">
               Add
             </button>
           </form>
         )}
 
-        <div>
+        <div className="add-more">
           <button
+            type="button"
             className="add-more-btn mt"
             onClick={() => {
               setShowAddTask(true);
